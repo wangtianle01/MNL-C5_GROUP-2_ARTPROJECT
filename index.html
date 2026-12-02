@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Digital Art Exhibition GROUP-2 | MNL-C5 </title>
+  
+  <!-- Instant Lightweight Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#0a0a0c',
+              charcoal: '#121216',
+              slateCard: '#18181e',
+              crimson: '#8a1c1c',
+              crimsonBright: '#b92b27',
+              parchment: '#e6dfd3',
+              parchmentMuted: '#a39b8e',
+              gold: '#c5a059',
+              goldMuted: '#8c6f38',
+            },
+            fontFamily: {
+              serif: ['"Times New Roman"', 'Times', 'serif'],
+              sans: ['"Times New Roman"', 'Times', 'serif'],
+              mono: ['"Times New Roman"', 'Times', 'serif'],
+            }
+          }
+        }
+      };
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after {
+      font-family: 'Times New Roman', Times, serif !important;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0c;
+      color: #e6dfd3;
+      font-family: 'Times New Roman', Times, serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .museum-frame {
+      box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        0 0 0 1px rgba(197, 160, 89, 0.25);
+    }
+
+    .view-transition {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0c] text-[#e6dfd3] font-sans antialiased min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-50 bg-[#0a0a0c]/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        
+        <button onclick="navigateTo('overview')" class="text-left group focus:outline-none flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#b92b27] group-hover:scale-125 transition-transform"></span>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl tracking-wider font-semibold text-[#e6dfd3] group-hover:text-[#c5a059] transition-colors">
+              GROUP-2 &amp; MNL-C5
+            </span>
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-[#a39b8e]">
+              Political Satire &amp; Historical Memorandum
+            </span>
+          </div>
+        </button>
+
+        <nav class="hidden md:flex items-center space-x-2 lg:space-x-4">
+          <button id="nav-overview" onclick="navigateTo('overview')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-[#e6dfd3] bg-white/10">
+            Program Overview
+          </button>
+          <button id="nav-index" onclick="navigateTo('index')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-[#a39b8e] hover:text-[#e6dfd3] hover:bg-white/5">
+            Gallery Index (9)
+          </button>
+          
+          <div class="relative" id="dropdown-wrapper">
+            <button onclick="toggleDropdown()" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#a39b8e] hover:text-[#e6dfd3] hover:bg-white/5 flex items-center gap-1.5 transition-colors">
+              <span>Jump to Artwork</span>
+              <svg class="w-4 h-4 text-[#c5a059]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+              </svg>
+            </button>
+            <div id="artwork-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-[#121216] border border-[#c5a059]/30 rounded-xl shadow-2xl py-2 z-50 max-h-[75vh] overflow-y-auto">
+              <div class="px-4 py-2 border-b border-white/10 text-[11px] uppercase tracking-widest text-[#c5a059]">
+                Exhibition Plates (01 — 09)
+              </div>
+              <div id="dropdown-items" class="divide-y divide-white/5"></div>
+            </div>
+          </div>
+
+          <button id="nav-game" onclick="navigateTo('game')" class="ml-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#8a1c1c] hover:bg-[#b92b27] text-[#e6dfd3] border border-[#b92b27]/50 shadow-lg transition-all flex items-center gap-2">
+            <span>🎭 FIGHT THE POWER!</span>
+          </button>
+        </nav>
+
+        <div class="flex md:hidden items-center gap-2">
+          <button onclick="navigateTo('game')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#8a1c1c] text-[#e6dfd3] border border-[#b92b27]/40">
+            🎭 Game
+          </button>
+          <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2.5 rounded-lg text-[#e6dfd3] hover:bg-white/10 focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-[#121216] border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <button onclick="navigateTo('overview'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#e6dfd3] hover:bg-white/5">
+        01. Program Overview
+      </button>
+      <button onclick="navigateTo('index'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#e6dfd3] hover:bg-white/5">
+        02. Gallery Index (All 9 Artworks)
+      </button>
+      <button onclick="navigateTo('game'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#c5a059] bg-[#8a1c1c]/20 border border-[#8a1c1c]/40">
+        03. Interactive Satire Game Show
+      </button>
+      <div class="pt-3 border-t border-white/10">
+        <p class="px-4 py-1 text-[11px] uppercase tracking-widest text-[#a39b8e]">Direct Artwork Pages</p>
+        <div id="mobile-artwork-links" class="mt-1 space-y-1 max-h-60 overflow-y-auto"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-root" class="flex-grow"></main>
+
+  <footer class="bg-[#121216] border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a39b8e]">
+      <div>
+        <span class="font-serif text-base text-[#e6dfd3] font-semibold tracking-wide">GROUP-2 &amp; MNL-C5</span>
+        <span class="mx-2 text-white/20">|</span>
+        <span>Art Exhibition &amp; Political Critique</span>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4">
+        <button onclick="navigateTo('overview')" class="hover:text-[#c5a059] transition-colors">Our Curatorial Statement</button>
+        <button onclick="navigateTo('index')" class="hover:text-[#c5a059] transition-colors">Exhibition Plates</button>
+        <button onclick="navigateTo('game')" class="hover:text-[#c5a059] transition-colors">Satirical Game Show</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ARTWORKS = [
+      {
+        id: "police-series-no-15",
+        number: "01",
+        title: "Police Series No. 15",
+        artist: "YANG SHAOBIN",
+        medium: "Oil on Canvas",
+        link: "https://www.christies.com/en/lot/lot-6117479",
+        archiveSource: "Christie's Lot 6117479",
+        imageUrl: "https://media.mutualart.com/Images/2017_05/13/09/092404376/e85fceaa-d6e0-462c-a608-a230c957aee6_570.Jpeg",
+        paletteAccent: "#991b1b",
+        symbolGlyph: "☭",
+        plateCaption: "Archival Reference Plate — Red Guard Caricature & Crimson Expressionism",
+        description: "A caricature of a Red Guard soldier from the Cultural Revolution.",
+        relevance: "Satirizes and mocks the blatant corruption and violence done by the Red Guards during Mao’s dictatorial regime. This is a portrait made to show the parallelism of monstrosities of their actions and their uniformed canvas."
+      },
+      {
+        id: "guernica",
+        number: "02",
+        title: "Guernica",
+        artist: "Pablo Picasso",
+        medium: "B&W Oil painting",
+        link: "https://www.britannica.com/topic/Guernica-by-Picasso",
+        archiveSource: "Encyclopædia Britannica / Museo Reina Sofía",
+        imageUrl: "https://www.pablopicasso.org/assets/img/paintings/guernica3.jpg",
+        paletteAccent: "#52525b",
+        symbolGlyph: "⚡",
+        plateCaption: "Archival Plate — Pablo Picasso, Guernica (1937), Monochrome Anti-War Mural",
+        description: "Displays the bombing of a Basque town during the Spanish Civil War",
+        relevance: "This highlights a strong anti-war message to our contemporary audience. The concept demonstrates the very essence of how terror can be abstracted through Picasso’s surrealistic means."
+      },
+      {
+        id: "soft-construction-with-boiled-beans",
+        number: "03",
+        title: "Soft Construction with Boiled Beans",
+        artist: "Salvador Dali",
+        medium: "Oil on Canvas",
+        link: "https://www.philamuseum.org/objects/51315",
+        archiveSource: "Philadelphia Museum of Art (Object 51315)",
+        imageUrl: "https://www.arthistoryproject.com/site/assets/files/20336/salvador_dali-soft_construction_with_boiled_beans-1936-trivium-art-history.jpg",
+        paletteAccent: "#b45309",
+        symbolGlyph: "⏳",
+        plateCaption: "Archival Plate — Salvador Dalí, Premonition of Civil War (1936)",
+        description: "The surreal artwork shows a congested array of limbs overgrown or jolting out of certain areas of the anatomy, meant to signify the very stimulus of the barren Spanish landscape where destruction has enveloped the flatland.",
+        relevance: "This demonstrates the harsh realities of the Spanish Civil War, and how the bleak reality that underlies the social conditions of many of the people affected by it."
+      },
+      {
+        id: "abu-ghraib-series",
+        number: "04",
+        title: "Abu Ghraib Series (2004–2005)",
+        artist: "Fernando Botero",
+        medium: "Oil on canvas, charcoal, and graphite on paper",
+        link: "https://bampfa.org/program/fernando-botero-abu-ghraib-series-0",
+        archiveSource: "UC Berkeley Art Museum & Pacific Film Archive (BAMPFA)",
+        imageUrl: "https://bamlive.s3.amazonaws.com/styles/program_slide/s3/exhibition/bampfa_2009-12-41.jpg?itok=W-0NLf2w",
+        paletteAccent: "#7f1d1d",
+        symbolGlyph: "⛓",
+        plateCaption: "BAMPFA Exhibition Reference Plate — Visceral Figurative Witness to Wartime Detention",
+        description: "The Abu Gharaib Series is a violent collection of paintings that demonstrates the human rights abuses done by the United States in their presence of the war in West Asia.",
+        relevance: "This is relevant as this is not only a subject of anti-war paintings, but a raw, visceral demonstration of how violent armed conflict can be under the guise of sedation against suspected wartime participants."
+      },
+      {
+        id: "study-of-perspective",
+        number: "05",
+        title: "Study of Perspective",
+        artist: "Ai Weiwei",
+        medium: "Gelatin silver prints and chromogenic prints",
+        link: "https://www.contemporaryartcuratormagazine.com/home-2/aiweiwei",
+        archiveSource: "Contemporary Art Curator Archive",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv8QNOK_C3MyJ64QwEdau_eJAN9EENYJxAU2J0ay5_UFeRpwWlv048DYc&s=10",
+        paletteAccent: "#3f3f46",
+        symbolGlyph: "🏛",
+        plateCaption: "Photographic Series Reference — Monumental Architecture & Subversive Gesture",
+        description: "This collection of photography demonstrates the fight against power; it is a montage of how various institutional architecture represents a medium for theological/political regimes. Each collective photograph is insulting the unequal power with a middle finger and how it has historically subjected the marginalized.",
+        relevance: "This is relevant to the theme as it follows a montage of various institutional buildings that have built the foundation for the extremes of certain political parties and entities."
+      },
+      {
+        id: "bloodline-big-family",
+        number: "06",
+        title: "Bloodline: Big Family",
+        artist: "Zhang Xiaogang",
+        medium: "Oil on canvas",
+        link: "https://www.christies.com/en/lot/lot-6296705",
+        archiveSource: "Christie's Lot 6296705",
+        imageUrl: "https://uploads2.wikiart.org/images/zhang-xiaogang/bloodline-big-family-1995.jpg!Large.jpg",
+        paletteAccent: "#b91c1c",
+        symbolGlyph: "❖",
+        plateCaption: "Christie's Lot Reference Plate — Monochromatic Ancestral Portraiture & Ideological Tint",
+        description: "This is a beautiful portrait collage of Chinese family portraits, the muted tones that show the passages of old photographs with distinct patches of bright bursts of colors amidst the muted paintings.",
+        relevance: "The colors of red and yellow signifies the ideological evolution of families under Communist China."
+      },
+      {
+        id: "mask-series",
+        number: "07",
+        title: "Mask Series",
+        artist: "Zeng Fanzhi",
+        medium: "Oil on Canvas",
+        link: "https://www.christies.com/en/lot/lot-5078565",
+        archiveSource: "Christie's Lot 5078565",
+        imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaoWJAHzlpRvI2IOK2LmSNdJEfoGkOzBtzlavuhDT_Qg&s=10",
+        paletteAccent: "#9a3412",
+        symbolGlyph: "🎭",
+        plateCaption: "Christie's Lot Reference Plate — Alienation & Capitalist Conformity in Post-Reform China",
+        description: "A series of paintings that shows the capitalist conformities of societies amongst the Chinese diaspora during Deng Xiaoping’s economic revision.",
+        relevance: "This embodies the very institutional facets that are present within our economic imperatives."
+      },
+      {
+        id: "revolutionary-family",
+        number: "08",
+        title: "Revolutionary Family",
+        artist: "Liu Wei",
+        medium: "Oil on Canvas",
+        link: "https://www.christies.com/en/lot/lot-6377634",
+        archiveSource: "Christie's Lot 6377634",
+        imageUrl: "https://media.mutualart.com/Images/2013_03/13/17/171718202/c6a70a47-6695-4906-bda9-2c3d370af25d_570.Jpeg",
+        paletteAccent: "#4d7c0f",
+        symbolGlyph: "★",
+        plateCaption: "Christie's Lot Reference Plate — Decaying Military Portraiture & Generational Authoritarianism",
+        description: "An oiled painting demonstrating portraits of military families. It shows a haunting enigmatic decaying aesthetic to the paintings on the authoritarianism present within nuclear.",
+        relevance: "Militarism and nepotism are distinct products that align very well within the consensus of systemic violence. It’s a generational practice that presents itself in many social settings."
+      },
+      {
+        id: "welcome-to-the-worlds-famous-brands",
+        number: "09",
+        title: "Welcome to the World's Famous Brands Series (1990s–2000s)",
+        artist: "Luo Brothers",
+        medium: "Watercolor on paper",
+        link: "https://aaa.org.hk/collections/search/library/luo-brothers-welcome-the-world-famous-brand",
+        archiveSource: "Asia Art Archive (AAA Hong Kong)",
+        imageUrl: "https://www.christies.com/img/LotImages/2022/HGK/2022_HGK_19896_0117_000(luo_brothers_welcome_the_world_famous_brand052917).jpg?mode=max",
+        paletteAccent: "#ca8a04",
+        symbolGlyph: "♛",
+        plateCaption: "Asia Art Archive Reference Plate — Revolutionary Kitsch Meets Global Consumer Iconography",
+        description: "Traditional Chinese media like lacquer paint done by mixing Cultural Revolution Chics with consumer-culture icons.",
+        relevance: "Emphasis on how capitalism and communism aren’t any different regarding the natural flow of how consumerist our societies are, and that sense of materialism eventually erodes to become a hybrid with one another."
+      }
+    ];
+
+    const CURATORIAL_PILLARS = [
+      {
+        step: "I",
+        question: "How will your art program be organized and carried out?",
+        answer: "Our art program will be organized and carried out by a digital interactive website."
+      },
+      {
+        step: "II",
+        question: "What artworks or artistic mediums will be featured in your program, and how will they be presented to the audience?",
+        answer: "The artworks presented and featured in the program will be political satire, paintings conveying historical messages, and possible satires of political figures."
+      },
+      {
+        step: "III",
+        question: "What activities will be included in your art program, and how will the audience participate in them?",
+        answer: "The activities included in our art program can be a satirical game/quiz or riddle to decipher who’s responsible for what. An artistic rendition of a game-show that’s meant to criticize various political regional actors."
+      },
+      {
+        step: "IV",
+        question: "What kind of experience do you want your audience to have, and how will your program create this experience?",
+        answer: "This experience is meant to invoke an experience that requires the audience to be skeptical of the world we live in now, politics evolves drastically, and it’s essential to note that distinction through this medium."
+      }
+    ];
+
+    const GAME_RIDDLES = [
+      {
+        round: "ROUND 01 — THE UNIFORMED CARICATURE",
+        riddle: "“I wear the uniform of ideological purity, yet my canvas drips with crimson distortion. Who painted my monstrous grin to mock the blatant corruption and violence of Mao’s Red Guards?”",
+        options: [
+          { label: "Yang Shaobin — Police Series No. 15", correct: true },
+          { label: "Zeng Fanzhi — Mask Series", correct: false },
+          { label: "Pablo Picasso — Guernica", correct: false },
+          { label: "Fernando Botero — Abu Ghraib Series", correct: false }
+        ],
+        commentary: "Correct! Yang Shaobin exposes the parallelism between the state's uniformed façade and the raw violence committed during the Cultural Revolution."
+      },
+      {
+        round: "ROUND 02 — MONUMENTS & DEFIANCE",
+        riddle: "“From Tiananmen to the White House, I stand before the stone temples of theological and political power—raising a single, unmistakable finger on behalf of the historically marginalized. Who am I?”",
+        options: [
+          { label: "Liu Wei — Revolutionary Family", correct: false },
+          { label: "Ai Weiwei — Study of Perspective", correct: true },
+          { label: "Zhang Xiaogang — Bloodline: Big Family", correct: false },
+          { label: "Luo Brothers — World's Famous Brands", correct: false }
+        ],
+        commentary: "Spot on. Ai Weiwei’s photographic montage strips monumental state architecture of its untouchable aura."
+      },
+      {
+        round: "ROUND 03 — THE HYBRID OF IDEOLOGY & CONSUMPTION",
+        riddle: "“We blend Cultural Revolution propaganda aesthetics with Western fast-food and luxury logos—proving that whether under communism or capitalism, consumer materialism erodes ideology into a single hybrid. Who are we?”",
+        options: [
+          { label: "Salvador Dalí — Soft Construction with Boiled Beans", correct: false },
+          { label: "Zhang Xiaogang — Bloodline: Big Family", correct: false },
+          { label: "Luo Brothers — Welcome to the World's Famous Brands Series", correct: true },
+          { label: "Yang Shaobin — Police Series No. 15", correct: false }
+        ],
+        commentary: "Bullseye! The Luo Brothers reveal how state propaganda and global consumerism mirror each other in mass seduction."
+      },
+      {
+        round: "ROUND 04 — THE GUISE OF SEDATION",
+        riddle: "“Painted in oil, charcoal, and graphite, I bear witness to human rights abuses committed under the guise of military pacification in West Asia. Whose visceral anti-war series indicts this superpower?”",
+        options: [
+          { label: "Fernando Botero — Abu Ghraib Series (2004–2005)", correct: true },
+          { label: "Pablo Picasso — Guernica", correct: false },
+          { label: "Zeng Fanzhi — Mask Series", correct: false },
+          { label: "Liu Wei — Revolutionary Family", correct: false }
+        ], 
+        commentary: "Accurate. Fernando Botero turns figurative monumentality into an unflinching indictment of wartime torture and state impunity."
+      },
+      {
+        round: "ROUND 05 — THE SPANISH FLATLAND TORN APART",
+        riddle: "“My congested limbs strangle one another across a barren Spanish horizon—a surreal premonition of civil war before a single bomb fell on Guernica. Who painted this anatomy of self-destruction?”",
+        options: [
+          { label: "Pablo Picasso — Guernica", correct: false },
+          { label: "Salvador Dalí — Soft Construction with Boiled Beans", correct: true },
+          { label: "Liu Wei — Revolutionary Family", correct: false },
+          { label: "Ai Weiwei — Study of Perspective", correct: false }
+        ],
+        commentary: "Correct! Salvador Dalí captured the grotesque self-mutilation of civil conflict before the Spanish Civil War fully erupted."
+      },
+      {
+        round: "ROUND 06 — NEPOTISM & DECAYING UNIFORMS",
+        riddle: "“Beneath our medals and military rank lies a haunting, dissolving texture—exposing how militarism and nepotism pass systemic violence from one generation to the next. Which work is this?”",
+        options: [
+          { label: "Zeng Fanzhi — Mask Series", correct: false },
+          { label: "Zhang Xiaogang — Bloodline: Big Family", correct: false },
+          { label: "Liu Wei — Revolutionary Family", correct: true },
+          { label: "Yang Shaobin — Police Series No. 15", correct: false }
+        ],
+        commentary: "Well deduced. Liu Wei’s decaying aesthetic strips away the glory of hereditary military power."
+      }
+    ];
+
+    let gameState = {
+      currentRound: 0,
+      score: 0,
+      selectedOptionIndex: null,
+      isAnswered: false,
+      completed: false
+    };
+
+    function handleArtworkImageError(imgEl, title, artist, accentColor) {
+      const svgThumb = `data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23121216"/><rect x="30" y="30" width="740" height="540" fill="none" stroke="${encodeURIComponent(accentColor || '#c5a059')}" stroke-width="8"/><text x="400" y="270" fill="%23e6dfd3" font-size="32" font-family="Times New Roman, serif" font-weight="bold" text-anchor="middle">${encodeURIComponent(title)}</text><text x="400" y="330" fill="%23a39b8e" font-size="20" font-family="Times New Roman, serif" font-style="italic" text-anchor="middle">${encodeURIComponent(artist)}</text><text x="400" y="390" fill="%23c5a059" font-size="16" font-family="Times New Roman, serif" text-anchor="middle">— Archival Museum Plate —</text></svg>`;
+      imgEl.src = svgThumb;
+      imgEl.onerror = null;
+    }
+
+    function initNavigationMenus() {
+      const dropdownContainer = document.getElementById('dropdown-items');
+      const mobileLinksContainer = document.getElementById('mobile-artwork-links');
+
+      if (dropdownContainer) {
+        dropdownContainer.innerHTML = ARTWORKS.map(art => `
+          <button onclick="navigateTo('artwork', '${art.id}'); closeDropdown();" 
+            class="w-full text-left px-4 py-2.5 hover:bg-white/5 transition-colors flex items-start gap-3 group">
+            <span class="font-serif text-[#c5a059] text-sm font-semibold mt-0.5">${art.number}</span>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm text-[#e6dfd3] font-medium truncate group-hover:text-[#c5a059] transition-colors">${art.title}</p>
+              <p class="text-xs text-[#a39b8e] truncate">${art.artist}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      if (mobileLinksContainer) {
+        mobileLinksContainer.innerHTML = ARTWORKS.map(art => `
+          <button onclick="navigateTo('artwork', '${art.id}'); toggleMobileMenu();" 
+            class="w-full text-left px-4 py-2 rounded-lg text-xs text-[#a39b8e] hover:text-[#e6dfd3] hover:bg-white/5 flex items-center gap-2.5">
+            <span class="text-[#c5a059] font-serif font-bold">${art.number}</span>
+            <span class="truncate">${art.title} — ${art.artist}</span>
+          </button>
+        `).join('');
+      }
+    }
+
+    function toggleDropdown() {
+      const dd = document.getElementById('artwork-dropdown');
+      if (dd) dd.classList.toggle('hidden');
+    }
+
+    function closeDropdown() {
+      const dd = document.getElementById('artwork-dropdown');
+      if (dd) dd.classList.add('hidden');
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('dropdown-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closeDropdown();
+      }
+    });
+
+    function navigateTo(view, artworkId = null, updateHash = true) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (updateHash) {
+        if (view === 'artwork' && artworkId) {
+          window.location.hash = `#artwork/${artworkId}`;
+        } else {
+          window.location.hash = `#${view}`;
+        }
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-[#e6dfd3]', 'bg-white/10');
+        btn.classList.add('text-[#a39b8e]');
+      });
+
+      if (view === 'overview') {
+        const btn = document.getElementById('nav-overview');
+        if (btn) { btn.classList.add('text-[#e6dfd3]', 'bg-white/10'); btn.classList.remove('text-[#a39b8e]'); }
+        renderOverviewPage();
+      } else if (view === 'index') {
+        const btn = document.getElementById('nav-index');
+        if (btn) { btn.classList.add('text-[#e6dfd3]', 'bg-white/10'); btn.classList.remove('text-[#a39b8e]'); }
+        renderGalleryIndexPage();
+      } else if (view === 'game') {
+        renderGameShowPage();
+      } else if (view === 'artwork' && artworkId) {
+        renderArtworkDetailPage(artworkId);
+      } else {
+        renderOverviewPage();
+      }
+    }
+
+    function handleHashChange() {
+      const hash = window.location.hash.replace('#', '');
+      if (!hash || hash === 'overview') {
+        navigateTo('overview', null, false);
+      } else if (hash === 'index') {
+        navigateTo('index', null, false);
+      } else if (hash === 'game') {
+        navigateTo('game', null, false);
+      } else if (hash.startsWith('artwork/')) {
+        const id = hash.split('/')[1];
+        const exists = ARTWORKS.some(a => a.id === id);
+        if (exists) {
+          navigateTo('artwork', id, false);
+        } else {
+          navigateTo('overview', null, false);
+        }
+      } else {
+        navigateTo('overview', null, false);
+      }
+    }
+
+    function renderOverviewPage() {
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <div class="view-transition">
+          <section class="relative bg-gradient-to-b from-[#121216] to-[#0a0a0c] border-b border-white/10 pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto text-center">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121216] border border-[#c5a059]/30 text-[#c5a059] text-xs uppercase tracking-[0.22em] mb-6">
+                <span>Digital Curatorial Exhibition</span>
+                <span class="text-[#b92b27]">•</span>
+                <span>9 Archival Works</span>
+              </div>
+              
+              <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#e6dfd3] leading-[1.08] mb-6">
+                Question the Canvas.<br />
+                <span class="italic text-[#c5a059]">Question Power.</span>
+              </h1>
+              
+              <p class="max-w-2xl mx-auto text-base sm:text-lg text-[#a39b8e] leading-relaxed mb-10">
+                An interactive curatorial examination of political satire, historical trauma, and state ideology—invoking critical skepticism toward how power evolves and disguises itself across modern history.
+              </p>
+              
+              <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="navigateTo('artwork', '${ARTWORKS[0].id}')" 
+                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#e6dfd3] text-[#0a0a0c] font-medium text-sm tracking-wide hover:bg-[#c5a059] transition-all shadow-lg">
+                  Enter Exhibition (Plate 01) →
+                </button>
+                <button onclick="navigateTo('game')" 
+                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#121216] text-[#e6dfd3] border border-[#b92b27]/60 font-medium text-sm tracking-wide hover:bg-[#8a1c1c]/30 transition-all">
+                  🎭 Play "Who Pulls The Strings?"
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-white/10 pb-6">
+              <div>
+                <p class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold mb-2">Curatorial Statement</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#e6dfd3]">Art Program Overview</h2>
+              </div>
+              <p class="text-sm text-[#a39b8e] max-w-md">
+                Four foundational pillars guiding the structure, mediums, participatory satire, and critical lens of this digital gallery.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              ${CURATORIAL_PILLARS.map(pillar => `
+                <article class="bg-[#121216] border border-white/10 hover:border-[#c5a059]/40 rounded-2xl p-6 sm:p-8 transition-all flex flex-col justify-between group">
+                  <div>
+                    <div class="flex items-center justify-between mb-5">
+                      <span class="w-10 h-10 rounded-xl bg-[#0a0a0c] border border-white/10 flex items-center justify-center font-serif text-[#c5a059] font-bold text-base">
+                        ${pillar.step}
+                      </span>
+                      <span class="text-xs uppercase tracking-widest text-[#a39b8e] group-hover:text-[#c5a059] transition-colors">Pillar 0${pillar.step}</span>
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#e6dfd3] mb-3 leading-snug">
+                      ${pillar.question}
+                    </h3>
+                    <p class="text-sm sm:text-base text-[#a39b8e] leading-relaxed">
+                      ${pillar.answer}
+                    </p>
+                  </div>
+                  <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-[#c5a059]">
+                    <span>Group-2 MNL-C5</span>
+                    <span>Verified Directive</span>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+
+            <div class="mt-16 text-center bg-[#121216] border border-white/10 rounded-2xl p-8 sm:p-12">
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#e6dfd3] mb-4">Ready to Experience the Gallery?</h3>
+              <p class="text-[#a39b8e] max-w-xl mx-auto mb-8 text-sm sm:text-base">
+                Browse all 9 historical and satirical exhibition plates or jump straight into our interactive political quiz.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="navigateTo('index')" class="px-6 py-3 rounded-xl bg-[#c5a059] text-[#0a0a0c] font-medium text-sm hover:bg-[#e6dfd3] transition-all">
+                  View Gallery Index (9 Artworks)
+                </button>
+                <button onclick="navigateTo('game')" class="px-6 py-3 rounded-xl bg-[#8a1c1c] text-[#e6dfd3] font-medium text-sm hover:bg-[#b92b27] transition-all">
+                  Play Satirical Quiz
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderGalleryIndexPage() {
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <div class="view-transition max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="border-b border-white/10 pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold mb-2">Exhibition Catalogue</p>
+              <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-[#e6dfd3]">Gallery Index (9 Artworks)</h1>
+            </div>
+            <p class="text-sm text-[#a39b8e] max-w-md">
+              Select any plate below to enter its dedicated museum viewing room, examine high-resolution visual plates, and read critical relevance notes.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            ${ARTWORKS.map(art => `
+              <article onclick="navigateTo('artwork', '${art.id}')" 
+                class="bg-[#121216] border border-white/10 hover:border-[#c5a059]/50 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 group flex flex-col justify-between shadow-xl">
+                <div>
+                  <div class="relative h-64 overflow-hidden bg-[#0a0a0c] flex items-center justify-center p-2">
+                    <img src="${art.imageUrl}" alt="${art.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleArtworkImageError(this, '${art.title.replace(/'/g, "\\'")}', '${art.artist.replace(/'/g, "\\'")}', '${art.paletteAccent}')" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700" />
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0a0a0c]/90 backdrop-blur-md border border-white/10 font-serif text-[#c5a059] text-xs font-bold">
+                      Plate ${art.number}
+                    </span>
+                  </div>
+                  
+                  <div class="p-6">
+                    <p class="text-xs uppercase tracking-widest text-[#a39b8e] mb-1">${art.artist}</p>
+                    <h3 class="font-serif text-xl font-semibold text-[#e6dfd3] group-hover:text-[#c5a059] transition-colors mb-3">
+                      ${art.title}
+                    </h3>
+                    <p class="text-xs font-mono text-[#c5a059]/90 bg-[#c5a059]/10 px-2.5 py-1 rounded-md inline-block mb-3">
+                      ${art.medium}
+                    </p>
+                    <p class="text-sm text-[#a39b8e] line-clamp-2 leading-relaxed">
+                      ${art.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5 text-xs">
+                  <span class="text-[#a39b8e] group-hover:text-[#e6dfd3] transition-colors">Inspect Museum Plate →</span>
+                  <span class="text-[#c5a059] font-serif">${art.symbolGlyph}</span>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderArtworkDetailPage(artworkId) {
+      const art = ARTWORKS.find(a => a.id === artworkId);
+      if (!art) { navigateTo('index'); return; }
+
+      const currentIndex = ARTWORKS.findIndex(a => a.id === artworkId);
+      const prevArt = ARTWORKS[(currentIndex - 1 + ARTWORKS.length) % ARTWORKS.length];
+      const nextArt = ARTWORKS[(currentIndex + 1) % ARTWORKS.length];
+
+      const root = document.getElementById('app-root');
+      root.innerHTML = `
+        <div class="view-transition max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10 text-xs sm:text-sm">
+            <button onclick="navigateTo('index')" class="text-[#a39b8e] hover:text-[#e6dfd3] transition-colors flex items-center gap-2">
+              ← Back to Gallery Index
+            </button>
+            <div class="flex items-center gap-3">
+              <span class="text-[#c5a059] font-serif font-bold">Plate ${art.number} of 09</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="relative rounded-2xl overflow-hidden museum-frame bg-[#0a0a0c] border border-[#c5a059]/30">
+                <div class="w-full min-h-[320px] sm:min-h-[420px] flex items-center justify-center p-4 sm:p-6 bg-[#0a0a0c]">
+                  <img src="${art.imageUrl}" alt="${art.title}" decoding="async" referrerpolicy="no-referrer" onerror="handleArtworkImageError(this, '${art.title.replace(/'/g, "\\'")}', '${art.artist.replace(/'/g, "\\'")}', '${art.paletteAccent}')" class="w-full max-h-[600px] object-contain rounded-lg" />
+                </div>
+                <div class="p-4 bg-[#121216] border-t border-white/10 flex items-center justify-between text-xs text-[#a39b8e]">
+                  <span>${art.archiveSource}</span>
+                  <a href="${art.link}" target="_blank" rel="noopener noreferrer" class="text-[#c5a059] hover:underline flex items-center gap-1">
+                    <span>View Original Source</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                  </a>
+                </div>
+              </div>
+              <p class="text-xs text-center text-[#a39b8e] italic">${art.plateCaption}</p>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold block mb-2">${art.artist}</span>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#e6dfd3] mb-3">${art.title}</h1>
+                <p class="text-xs font-mono text-[#c5a059] bg-[#c5a059]/10 px-3 py-1.5 rounded-lg inline-block">${art.medium}</p>
+              </div>
+
+              <div class="space-y-4 pt-4 border-t border-white/10">
+                <div>
+                  <h3 class="text-xs uppercase tracking-widest text-[#a39b8e] font-semibold mb-2">Description</h3>
+                  <p class="text-sm sm:text-base text-[#e6dfd3] leading-relaxed bg-[#121216] p-4 rounded-xl border border-white/5">
+                    ${art.description}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 class="text-xs uppercase tracking-widest text-[#c5a059] font-semibold mb-2">Relevance to Theme &amp; Concept</h3>
+                  <p class="text-sm sm:text-base text-[#e6dfd3] leading-relaxed bg-[#121216] p-4 rounded-xl border border-[#c5a059]/20">
+                    ${art.relevance}
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-6 border-t border-white/10 flex items-center justify-between gap-4">
+                <button onclick="navigateTo('artwork', '${prevArt.id}')" class="flex-1 px-4 py-3 rounded-xl bg-[#121216] hover:bg-white/5 border border-white/10 text-xs font-medium text-[#e6dfd3] text-left transition-all truncate">
+                  ← Previous (${prevArt.number})
+                </button>
+                <button onclick="navigateTo('artwork', '${nextArt.id}')" class="flex-1 px-4 py-3 rounded-xl bg-[#121216] hover:bg-white/5 border border-white/10 text-xs font-medium text-[#e6dfd3] text-right transition-all truncate">
+                  Next (${nextArt.number}) →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGameShowPage() {
+      const root = document.getElementById('app-root');
+      const current = GAME_RIDDLES[gameState.currentRound];
+
+      if (gameState.completed) {
+        root.innerHTML = `
+          <div class="view-transition max-w-3xl mx-auto px-4 py-16 sm:py-24 text-center">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-[#c5a059]/10 border border-[#c5a059]/40 flex items-center justify-center text-4xl mb-6 text-[#c5a059] font-serif">
+              🏆
+            </div>
+            <p class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold mb-2">Game Show Completed</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-[#e6dfd3] mb-4">You Pulled the Strings!</h1>
+            <p class="text-lg text-[#a39b8e] mb-8">
+              Final Score: <strong class="text-[#c5a059]">${gameState.score} / ${GAME_RIDDLES.length}</strong> correct deductions. You have successfully navigated the satire and historical trauma of the exhibition.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <button onclick="resetGame()" class="px-7 py-3.5 rounded-xl bg-[#c5a059] text-[#0a0a0c] font-medium text-sm hover:bg-[#e6dfd3] transition-all">
+                Play Again
+              </button>
+              <button onclick="navigateTo('index')" class="px-7 py-3.5 rounded-xl bg-[#121216] border border-white/10 text-[#e6dfd3] font-medium text-sm hover:bg-white/5 transition-all">
+                Return to Gallery Index
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = `
+        <div class="view-transition max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+          <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10 text-xs">
+            <button onclick="navigateTo('overview')" class="text-[#a39b8e] hover:text-[#e6dfd3] transition-colors">← Exit Game Show</button>
+            <div class="flex items-center gap-4">
+              <span class="text-[#c5a059] font-serif font-bold">${current.round}</span>
+              <span class="text-[#a39b8e]">Score: ${gameState.score}</span>
+            </div>
+          </div>
+
+          <div class="bg-[#121216] border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl mb-8">
+            <div class="inline-block px-3 py-1 rounded-full bg-[#8a1c1c]/20 border border-[#8a1c1c]/40 text-[#b92b27] text-xs font-mono mb-4">
+              Political Satire Riddle #${gameState.currentRound + 1} of ${GAME_RIDDLES.length}
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-[#e6dfd3] leading-relaxed mb-8">
+              ${current.riddle}
+            </h2>
+
+            <div class="space-y-3.5">
+              ${current.options.map((opt, idx) => {
+                let btnStyles = "bg-[#0a0a0c] border-white/10 hover:border-[#c5a059]/40 text-[#e6dfd3]";
+                if (gameState.isAnswered) {
+                  if (opt.correct) {
+                    btnStyles = "bg-emerald-950/40 border-emerald-500/60 text-emerald-200 font-semibold";
+                  } else if (gameState.selectedOptionIndex === idx && !opt.correct) {
+                    btnStyles = "bg-rose-950/40 border-rose-500/60 text-rose-200";
+                  } else {
+                    btnStyles = "bg-[#0a0a0c]/50 border-white/5 text-[#a39b8e] opacity-60";
+                  }
+                }
+                return `
+                  <button onclick="handleOptionSelect(${idx})" ${gameState.isAnswered ? 'disabled' : ''}
+                    class="w-full text-left p-4 rounded-xl border ${btnStyles} transition-all flex items-center justify-between group">
+                    <span class="text-sm sm:text-base font-medium">${opt.label}</span>
+                    <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs font-mono group-hover:border-[#c5a059]">
+                      ${String.fromCharCode(65 + idx)}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${gameState.isAnswered ? `
+              <div class="mt-8 p-5 rounded-xl bg-[#0a0a0c] border border-[#c5a059]/30 view-transition">
+                <p class="text-sm text-[#e6dfd3] leading-relaxed mb-6">${current.commentary}</p>
+                <button onclick="nextGameRound()" class="px-6 py-3 rounded-xl bg-[#c5a059] text-[#0a0a0c] font-medium text-sm hover:bg-[#e6dfd3] transition-all">
+                  ${gameState.currentRound < GAME_RIDDLES.length - 1 ? 'Proceed to Next Round →' : 'View Final Score'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleOptionSelect(idx) {
+      if (gameState.isAnswered) return;
+      gameState.selectedOptionIndex = idx;
+      gameState.isAnswered = true;
+      if (GAME_RIDDLES[gameState.currentRound].options[idx].correct) {
+        gameState.score++;
+      }
+      renderGameShowPage();
+    }
+
+    function nextGameRound() {
+      if (gameState.currentRound < GAME_RIDDLES.length - 1) {
+        gameState.currentRound++;
+        gameState.selectedOptionIndex = null;
+        gameState.isAnswered = false;
+        renderGameShowPage();
+      } else {
+        gameState.completed = true;
+        renderGameShowPage();
+      }
+    }
+
+    function resetGame() {
+      gameState = {
+        currentRound: 0,
+        score: 0,
+        selectedOptionIndex: null,
+        isAnswered: false,
+        completed: false
+      };
+      renderGameShowPage();
+    }
+
+    window.addEventListener('hashchange', handleHashChange);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initNavigationMenus();
+      handleHashChange();
+    });
+  </script>
+</body>
+</html>
