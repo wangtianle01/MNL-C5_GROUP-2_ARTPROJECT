@@ -3,44 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="referrer" content="no-referrer" />
   <title>Digital Art Exhibition GROUP-2 | MNL-C5 </title>
   
-  <!-- Instant Lightweight Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   
   <script>
-    if (window.tailwind) {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            colors: {
-              obsidian: '#0a0a0c',
-              charcoal: '#121216',
-              slateCard: '#18181e',
-              crimson: '#8a1c1c',
-              crimsonBright: '#b92b27',
-              parchment: '#e6dfd3',
-              parchmentMuted: '#a39b8e',
-              gold: '#c5a059',
-              goldMuted: '#8c6f38',
-            },
-            fontFamily: {
-              serif: ['"Times New Roman"', 'Times', 'serif'],
-              sans: ['"Times New Roman"', 'Times', 'serif'],
-              mono: ['"Times New Roman"', 'Times', 'serif'],
-            }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#121216',
+            slateCard: '#18181e',
+            crimson: '#8a1c1c',
+            crimsonBright: '#b92b27',
+            parchment: '#e6dfd3',
+            parchmentMuted: '#a39b8e',
+            gold: '#c5a059',
+            goldMuted: '#8c6f38',
+          },
+          fontFamily: {
+            serif: ['"Times New Roman"', 'Times', 'serif'],
+            sans: ['"Times New Roman"', 'Times', 'serif'],
+            mono: ['"Times New Roman"', 'Times', 'serif'],
+          },
+          backgroundImage: {
+            'radial-dim': 'radial-gradient(circle at top center, rgba(138, 28, 28, 0.14) 0%, rgba(10, 10, 12, 1) 70%)',
           }
         }
-      };
+      }
     }
   </script>
 
   <style>
     *, *::before, *::after {
       font-family: 'Times New Roman', Times, serif !important;
-      box-sizing: border-box;
     }
 
     body {
@@ -48,7 +46,20 @@
       color: #e6dfd3;
       font-family: 'Times New Roman', Times, serif;
       overflow-x: hidden;
-      margin: 0;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272730;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8a1c1c;
     }
 
     .museum-frame {
@@ -58,86 +69,92 @@
     }
 
     .view-transition {
-      animation: fadeSlideUp 0.3s ease-out forwards;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
-<body class="bg-[#0a0a0c] text-[#e6dfd3] font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-obsidian text-parchment font-sans antialiased min-h-screen flex flex-col selection:bg-crimson selection:text-parchment">
 
-  <header class="sticky top-0 z-50 bg-[#0a0a0c]/95 backdrop-blur-md border-b border-white/10">
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
         
         <button onclick="navigateTo('overview')" class="text-left group focus:outline-none flex items-center gap-3">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#b92b27] group-hover:scale-125 transition-transform"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-crimsonBright group-hover:scale-125 transition-transform"></span>
           <div>
-            <span class="block font-serif text-lg sm:text-xl tracking-wider font-semibold text-[#e6dfd3] group-hover:text-[#c5a059] transition-colors">
+            <span class="block font-serif text-lg sm:text-xl tracking-wider font-semibold text-parchment group-hover:text-gold transition-colors">
               GROUP-2 &amp; MNL-C5
             </span>
-            <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-[#a39b8e]">
-              Political Satire &amp; Historical Memorandum
+            <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-parchmentMuted">
+              Political Satire &amp; Historical Paintings
             </span>
           </div>
         </button>
 
         <nav class="hidden md:flex items-center space-x-2 lg:space-x-4">
-          <button id="nav-overview" onclick="navigateTo('overview')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-[#e6dfd3] bg-white/10">
+          <button id="nav-overview" onclick="navigateTo('overview')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-parchment hover:bg-white/5">
             Program Overview
           </button>
-          <button id="nav-index" onclick="navigateTo('index')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-[#a39b8e] hover:text-[#e6dfd3] hover:bg-white/5">
+          <button id="nav-index" onclick="navigateTo('index')" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium transition-colors text-parchmentMuted hover:text-parchment hover:bg-white/5">
             Gallery Index (9)
           </button>
           
           <div class="relative" id="dropdown-wrapper">
-            <button onclick="toggleDropdown()" class="px-3.5 py-2 rounded-lg text-sm font-medium text-[#a39b8e] hover:text-[#e6dfd3] hover:bg-white/5 flex items-center gap-1.5 transition-colors">
+            <button onclick="toggleDropdown()" class="px-3.5 py-2 rounded-lg text-sm font-medium text-parchmentMuted hover:text-parchment hover:bg-white/5 flex items-center gap-1.5 transition-colors">
               <span>Jump to Artwork</span>
-              <svg class="w-4 h-4 text-[#c5a059]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
               </svg>
             </button>
-            <div id="artwork-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-[#121216] border border-[#c5a059]/30 rounded-xl shadow-2xl py-2 z-50 max-h-[75vh] overflow-y-auto">
-              <div class="px-4 py-2 border-b border-white/10 text-[11px] uppercase tracking-widest text-[#c5a059]">
+            <div id="artwork-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-charcoal border border-gold/25 rounded-xl shadow-2xl py-2 z-50 max-h-[75vh] overflow-y-auto">
+              <div class="px-4 py-2 border-b border-white/10 text-[11px] uppercase tracking-widest text-gold">
                 Exhibition Plates (01 — 09)
               </div>
               <div id="dropdown-items" class="divide-y divide-white/5"></div>
             </div>
           </div>
 
-          <button id="nav-game" onclick="navigateTo('game')" class="ml-2 px-4 py-2 rounded-lg text-sm font-medium bg-[#8a1c1c] hover:bg-[#b92b27] text-[#e6dfd3] border border-[#b92b27]/50 shadow-lg transition-all flex items-center gap-2">
-            <span>🎭 FIGHT THE POWER!</span>
+          <button id="nav-game" onclick="navigateTo('game')" class="ml-2 px-4 py-2 rounded-lg text-sm font-medium bg-crimson/90 hover:bg-crimsonBright text-parchment border border-crimsonBright/50 shadow-lg shadow-crimson/20 transition-all flex items-center gap-2">
+            <span> FIGHT THE POWER!</span>
           </button>
         </nav>
 
         <div class="flex md:hidden items-center gap-2">
-          <button onclick="navigateTo('game')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#8a1c1c] text-[#e6dfd3] border border-[#b92b27]/40">
-            🎭 Game
+          <button onclick="navigateTo('game')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-crimson text-parchment border border-crimsonBright/40">
+            Game
           </button>
-          <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2.5 rounded-lg text-[#e6dfd3] hover:bg-white/10 focus:outline-none">
+          <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="p-2.5 rounded-lg text-parchment hover:bg-white/10 focus:outline-none">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+              <path id="mobile-menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
             </svg>
           </button>
         </div>
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden bg-[#121216] border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
-      <button onclick="navigateTo('overview'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#e6dfd3] hover:bg-white/5">
+    <div id="mobile-menu" class="hidden md:hidden bg-charcoal border-b border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <button onclick="navigateTo('overview'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-parchment hover:bg-white/5">
         01. Program Overview
       </button>
-      <button onclick="navigateTo('index'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#e6dfd3] hover:bg-white/5">
+      <button onclick="navigateTo('index'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-parchment hover:bg-white/5">
         02. Gallery Index (All 9 Artworks)
       </button>
-      <button onclick="navigateTo('game'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-[#c5a059] bg-[#8a1c1c]/20 border border-[#8a1c1c]/40">
+      <button onclick="navigateTo('game'); toggleMobileMenu()" class="block w-full text-left px-4 py-3 rounded-lg text-sm font-medium text-gold bg-crimson/20 border border-crimson/40">
         03. Interactive Satire Game Show
       </button>
       <div class="pt-3 border-t border-white/10">
-        <p class="px-4 py-1 text-[11px] uppercase tracking-widest text-[#a39b8e]">Direct Artwork Pages</p>
+        <p class="px-4 py-1 text-[11px] uppercase tracking-widest text-parchmentMuted">Direct Artwork Pages</p>
         <div id="mobile-artwork-links" class="mt-1 space-y-1 max-h-60 overflow-y-auto"></div>
       </div>
     </div>
@@ -145,17 +162,17 @@
 
   <main id="app-root" class="flex-grow"></main>
 
-  <footer class="bg-[#121216] border-t border-white/10 mt-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#a39b8e]">
+  <footer class="bg-charcoal border-t border-white/10 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-parchmentMuted">
       <div>
-        <span class="font-serif text-base text-[#e6dfd3] font-semibold tracking-wide">GROUP-2 &amp; MNL-C5</span>
+        <span class="font-serif text-base text-parchment font-semibold tracking-wide">GROUP-2 &amp; MNL-C5</span>
         <span class="mx-2 text-white/20">|</span>
         <span>Art Exhibition &amp; Political Critique</span>
       </div>
       <div class="flex flex-wrap justify-center gap-4">
-        <button onclick="navigateTo('overview')" class="hover:text-[#c5a059] transition-colors">Our Curatorial Statement</button>
-        <button onclick="navigateTo('index')" class="hover:text-[#c5a059] transition-colors">Exhibition Plates</button>
-        <button onclick="navigateTo('game')" class="hover:text-[#c5a059] transition-colors">Satirical Game Show</button>
+        <button onclick="navigateTo('overview')" class="hover:text-gold transition-colors">Our Curatorial Statement</button>
+        <button onclick="navigateTo('index')" class="hover:text-gold transition-colors">Exhibition Plates</button>
+        <button onclick="navigateTo('game')" class="hover:text-gold transition-colors">FIGHT THE POWER | QUIZ</button>
       </div>
     </div>
   </footer>
@@ -173,7 +190,7 @@
         imageUrl: "https://media.mutualart.com/Images/2017_05/13/09/092404376/e85fceaa-d6e0-462c-a608-a230c957aee6_570.Jpeg",
         paletteAccent: "#991b1b",
         symbolGlyph: "☭",
-        plateCaption: "Archival Reference Plate — Red Guard Caricature & Crimson Expressionism",
+        plateCaption: "Archival Reference Plate — Yang Shaobin, Police Series No. 15",
         description: "A caricature of a Red Guard soldier from the Cultural Revolution.",
         relevance: "Satirizes and mocks the blatant corruption and violence done by the Red Guards during Mao’s dictatorial regime. This is a portrait made to show the parallelism of monstrosities of their actions and their uniformed canvas."
       },
@@ -188,7 +205,7 @@
         imageUrl: "https://www.pablopicasso.org/assets/img/paintings/guernica3.jpg",
         paletteAccent: "#52525b",
         symbolGlyph: "⚡",
-        plateCaption: "Archival Plate — Pablo Picasso, Guernica (1937), Monochrome Anti-War Mural",
+        plateCaption: "Archival Plate — Pablo Picasso, Guernica (1937)",
         description: "Displays the bombing of a Basque town during the Spanish Civil War",
         relevance: "This highlights a strong anti-war message to our contemporary audience. The concept demonstrates the very essence of how terror can be abstracted through Picasso’s surrealistic means."
       },
@@ -203,7 +220,7 @@
         imageUrl: "https://www.arthistoryproject.com/site/assets/files/20336/salvador_dali-soft_construction_with_boiled_beans-1936-trivium-art-history.jpg",
         paletteAccent: "#b45309",
         symbolGlyph: "⏳",
-        plateCaption: "Archival Plate — Salvador Dalí, Premonition of Civil War (1936)",
+        plateCaption: "Archival Plate — Salvador Dalí, Soft Construction with Boiled Beans (1936)",
         description: "The surreal artwork shows a congested array of limbs overgrown or jolting out of certain areas of the anatomy, meant to signify the very stimulus of the barren Spanish landscape where destruction has enveloped the flatland.",
         relevance: "This demonstrates the harsh realities of the Spanish Civil War, and how the bleak reality that underlies the social conditions of many of the people affected by it."
       },
@@ -218,7 +235,7 @@
         imageUrl: "https://bamlive.s3.amazonaws.com/styles/program_slide/s3/exhibition/bampfa_2009-12-41.jpg?itok=W-0NLf2w",
         paletteAccent: "#7f1d1d",
         symbolGlyph: "⛓",
-        plateCaption: "BAMPFA Exhibition Reference Plate — Visceral Figurative Witness to Wartime Detention",
+        plateCaption: "BAMPFA Exhibition Plate — Fernando Botero, Abu Ghraib Series (2004–2005)",
         description: "The Abu Gharaib Series is a violent collection of paintings that demonstrates the human rights abuses done by the United States in their presence of the war in West Asia.",
         relevance: "This is relevant as this is not only a subject of anti-war paintings, but a raw, visceral demonstration of how violent armed conflict can be under the guise of sedation against suspected wartime participants."
       },
@@ -233,7 +250,7 @@
         imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv8QNOK_C3MyJ64QwEdau_eJAN9EENYJxAU2J0ay5_UFeRpwWlv048DYc&s=10",
         paletteAccent: "#3f3f46",
         symbolGlyph: "🏛",
-        plateCaption: "Photographic Series Reference — Monumental Architecture & Subversive Gesture",
+        plateCaption: "Photographic Series Plate — Ai Weiwei, Study of Perspective",
         description: "This collection of photography demonstrates the fight against power; it is a montage of how various institutional architecture represents a medium for theological/political regimes. Each collective photograph is insulting the unequal power with a middle finger and how it has historically subjected the marginalized.",
         relevance: "This is relevant to the theme as it follows a montage of various institutional buildings that have built the foundation for the extremes of certain political parties and entities."
       },
@@ -248,7 +265,7 @@
         imageUrl: "https://uploads2.wikiart.org/images/zhang-xiaogang/bloodline-big-family-1995.jpg!Large.jpg",
         paletteAccent: "#b91c1c",
         symbolGlyph: "❖",
-        plateCaption: "Christie's Lot Reference Plate — Monochromatic Ancestral Portraiture & Ideological Tint",
+        plateCaption: "Archival Plate — Zhang Xiaogang, Bloodline: Big Family (1995)",
         description: "This is a beautiful portrait collage of Chinese family portraits, the muted tones that show the passages of old photographs with distinct patches of bright bursts of colors amidst the muted paintings.",
         relevance: "The colors of red and yellow signifies the ideological evolution of families under Communist China."
       },
@@ -263,7 +280,7 @@
         imageUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQaoWJAHzlpRvI2IOK2LmSNdJEfoGkOzBtzlavuhDT_Qg&s=10",
         paletteAccent: "#9a3412",
         symbolGlyph: "🎭",
-        plateCaption: "Christie's Lot Reference Plate — Alienation & Capitalist Conformity in Post-Reform China",
+        plateCaption: "Archival Plate — Zeng Fanzhi, Mask Series",
         description: "A series of paintings that shows the capitalist conformities of societies amongst the Chinese diaspora during Deng Xiaoping’s economic revision.",
         relevance: "This embodies the very institutional facets that are present within our economic imperatives."
       },
@@ -278,7 +295,7 @@
         imageUrl: "https://media.mutualart.com/Images/2013_03/13/17/171718202/c6a70a47-6695-4906-bda9-2c3d370af25d_570.Jpeg",
         paletteAccent: "#4d7c0f",
         symbolGlyph: "★",
-        plateCaption: "Christie's Lot Reference Plate — Decaying Military Portraiture & Generational Authoritarianism",
+        plateCaption: "Archival Plate — Liu Wei, Revolutionary Family",
         description: "An oiled painting demonstrating portraits of military families. It shows a haunting enigmatic decaying aesthetic to the paintings on the authoritarianism present within nuclear.",
         relevance: "Militarism and nepotism are distinct products that align very well within the consensus of systemic violence. It’s a generational practice that presents itself in many social settings."
       },
@@ -293,11 +310,18 @@
         imageUrl: "https://www.christies.com/img/LotImages/2022/HGK/2022_HGK_19896_0117_000(luo_brothers_welcome_the_world_famous_brand052917).jpg?mode=max",
         paletteAccent: "#ca8a04",
         symbolGlyph: "♛",
-        plateCaption: "Asia Art Archive Reference Plate — Revolutionary Kitsch Meets Global Consumer Iconography",
+        plateCaption: "Archival Plate — Luo Brothers, Welcome to the World's Famous Brands Series",
         description: "Traditional Chinese media like lacquer paint done by mixing Cultural Revolution Chics with consumer-culture icons.",
         relevance: "Emphasis on how capitalism and communism aren’t any different regarding the natural flow of how consumerist our societies are, and that sense of materialism eventually erodes to become a hybrid with one another."
       }
     ];
+
+    function handleArtworkImageError(imgEl, title, artist, accent) {
+      imgEl.onerror = null;
+      const encodedText = encodeURIComponent(title + " — " + artist);
+      const hex = (accent || "#8a1c1c").replace("#", "");
+      imgEl.src = "https://placehold.co/900x650/" + hex + "/e6dfd3?text=" + encodedText;
+    }
 
     const CURATORIAL_PILLARS = [
       {
@@ -336,7 +360,7 @@
       },
       {
         round: "ROUND 02 — MONUMENTS & DEFIANCE",
-        riddle: "“From Tiananmen to the White House, I stand before the stone temples of theological and political power—raising a single, unmistakable finger on behalf of the historically marginalized. Who am I?”",
+        riddle: "“From Tiananmen Square to the White House, I stand before the stone temples of theological and political power—raising a single, unmistakable finger on behalf of the historically marginalized. Who am I?”",
         options: [
           { label: "Liu Wei — Revolutionary Family", correct: false },
           { label: "Ai Weiwei — Study of Perspective", correct: true },
@@ -399,12 +423,6 @@
       completed: false
     };
 
-    function handleArtworkImageError(imgEl, title, artist, accentColor) {
-      const svgThumb = `data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23121216"/><rect x="30" y="30" width="740" height="540" fill="none" stroke="${encodeURIComponent(accentColor || '#c5a059')}" stroke-width="8"/><text x="400" y="270" fill="%23e6dfd3" font-size="32" font-family="Times New Roman, serif" font-weight="bold" text-anchor="middle">${encodeURIComponent(title)}</text><text x="400" y="330" fill="%23a39b8e" font-size="20" font-family="Times New Roman, serif" font-style="italic" text-anchor="middle">${encodeURIComponent(artist)}</text><text x="400" y="390" fill="%23c5a059" font-size="16" font-family="Times New Roman, serif" text-anchor="middle">— Archival Museum Plate —</text></svg>`;
-      imgEl.src = svgThumb;
-      imgEl.onerror = null;
-    }
-
     function initNavigationMenus() {
       const dropdownContainer = document.getElementById('dropdown-items');
       const mobileLinksContainer = document.getElementById('mobile-artwork-links');
@@ -413,10 +431,10 @@
         dropdownContainer.innerHTML = ARTWORKS.map(art => `
           <button onclick="navigateTo('artwork', '${art.id}'); closeDropdown();" 
             class="w-full text-left px-4 py-2.5 hover:bg-white/5 transition-colors flex items-start gap-3 group">
-            <span class="font-serif text-[#c5a059] text-sm font-semibold mt-0.5">${art.number}</span>
+            <span class="font-serif text-gold text-sm font-semibold mt-0.5">${art.number}</span>
             <div class="min-w-0 flex-1">
-              <p class="text-sm text-[#e6dfd3] font-medium truncate group-hover:text-[#c5a059] transition-colors">${art.title}</p>
-              <p class="text-xs text-[#a39b8e] truncate">${art.artist}</p>
+              <p class="text-sm text-parchment font-medium truncate group-hover:text-gold transition-colors">${art.title}</p>
+              <p class="text-xs text-parchmentMuted truncate">${art.artist}</p>
             </div>
           </button>
         `).join('');
@@ -425,8 +443,8 @@
       if (mobileLinksContainer) {
         mobileLinksContainer.innerHTML = ARTWORKS.map(art => `
           <button onclick="navigateTo('artwork', '${art.id}'); toggleMobileMenu();" 
-            class="w-full text-left px-4 py-2 rounded-lg text-xs text-[#a39b8e] hover:text-[#e6dfd3] hover:bg-white/5 flex items-center gap-2.5">
-            <span class="text-[#c5a059] font-serif font-bold">${art.number}</span>
+            class="w-full text-left px-4 py-2 rounded-lg text-xs text-parchmentMuted hover:text-parchment hover:bg-white/5 flex items-center gap-2.5">
+            <span class="text-gold font-serif font-bold">${art.number}</span>
             <span class="truncate">${art.title} — ${art.artist}</span>
           </button>
         `).join('');
@@ -467,17 +485,17 @@
       }
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.remove('text-[#e6dfd3]', 'bg-white/10');
-        btn.classList.add('text-[#a39b8e]');
+        btn.classList.remove('text-parchment', 'bg-white/10');
+        btn.classList.add('text-parchmentMuted');
       });
 
       if (view === 'overview') {
         const btn = document.getElementById('nav-overview');
-        if (btn) { btn.classList.add('text-[#e6dfd3]', 'bg-white/10'); btn.classList.remove('text-[#a39b8e]'); }
+        if (btn) { btn.classList.add('text-parchment', 'bg-white/10'); btn.classList.remove('text-parchmentMuted'); }
         renderOverviewPage();
       } else if (view === 'index') {
         const btn = document.getElementById('nav-index');
-        if (btn) { btn.classList.add('text-[#e6dfd3]', 'bg-white/10'); btn.classList.remove('text-[#a39b8e]'); }
+        if (btn) { btn.classList.add('text-parchment', 'bg-white/10'); btn.classList.remove('text-parchmentMuted'); }
         renderGalleryIndexPage();
       } else if (view === 'game') {
         renderGameShowPage();
@@ -513,31 +531,30 @@
       const root = document.getElementById('app-root');
       root.innerHTML = `
         <div class="view-transition">
-          <section class="relative bg-gradient-to-b from-[#121216] to-[#0a0a0c] border-b border-white/10 pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
+          <section class="relative bg-radial-dim border-b border-white/10 pt-16 pb-20 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8">
             <div class="max-w-5xl mx-auto text-center">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#121216] border border-[#c5a059]/30 text-[#c5a059] text-xs uppercase tracking-[0.22em] mb-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-charcoal border border-gold/30 text-gold text-xs uppercase tracking-[0.22em] mb-6">
                 <span>Digital Curatorial Exhibition</span>
-                <span class="text-[#b92b27]">•</span>
-                <span>9 Archival Works</span>
+                <span class="text-crimsonBright">•</span>
+                <span>9 Artworks</span>
               </div>
               
-              <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-[#e6dfd3] leading-[1.08] mb-6">
-                Question the Canvas.<br />
-                <span class="italic text-[#c5a059]">Question Power.</span>
+              <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-parchment leading-[1.08] mb-6">
+                ART EXHIBITION | GROUP-2<br />
               </h1>
               
-              <p class="max-w-2xl mx-auto text-base sm:text-lg text-[#a39b8e] leading-relaxed mb-10">
-                An interactive curatorial examination of political satire, historical trauma, and state ideology—invoking critical skepticism toward how power evolves and disguises itself across modern history.
+              <p class="max-w-2xl mx-auto text-base sm:text-lg text-parchmentMuted leading-relaxed mb-10">
+                An interactive examination of political satire, CORRUPT POLLUTANTS, historical trauma, and state institutional ideology. Invoking critical skepticism toward how power evolves and disguises itself across 20th-21st century history.
               </p>
               
               <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button onclick="navigateTo('artwork', '${ARTWORKS[0].id}')" 
-                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#e6dfd3] text-[#0a0a0c] font-medium text-sm tracking-wide hover:bg-[#c5a059] transition-all shadow-lg">
+                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-parchment text-obsidian font-medium text-sm tracking-wide hover:bg-gold hover:text-obsidian transition-all shadow-lg">
                   Enter Exhibition (Plate 01) →
                 </button>
                 <button onclick="navigateTo('game')" 
-                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#121216] text-[#e6dfd3] border border-[#b92b27]/60 font-medium text-sm tracking-wide hover:bg-[#8a1c1c]/30 transition-all">
-                  🎭 Play "Who Pulls The Strings?"
+                  class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-charcoal text-parchment border border-crimsonBright/60 font-medium text-sm tracking-wide hover:bg-crimson/30 transition-all">
+                  Play "Arts Quizlet"
                 </button>
               </div>
             </div>
@@ -546,49 +563,48 @@
           <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 border-b border-white/10 pb-6">
               <div>
-                <p class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold mb-2">Curatorial Statement</p>
-                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-[#e6dfd3]">Art Program Overview</h2>
+                <p class="text-xs uppercase tracking-[0.25em] text-crimsonBright font-semibold mb-2">Guide Questions</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment">Art Program Overview</h2>
               </div>
-              <p class="text-sm text-[#a39b8e] max-w-md">
-                Four foundational pillars guiding the structure, mediums, participatory satire, and critical lens of this digital gallery.
+              <p class="text-sm text-parchmentMuted max-w-md">
+                The main questions regarding the Art Project from the worksheet!
               </p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
               ${CURATORIAL_PILLARS.map(pillar => `
-                <article class="bg-[#121216] border border-white/10 hover:border-[#c5a059]/40 rounded-2xl p-6 sm:p-8 transition-all flex flex-col justify-between group">
+                <article class="bg-charcoal border border-white/10 hover:border-gold/40 rounded-2xl p-6 sm:p-8 transition-all flex flex-col justify-between group">
                   <div>
                     <div class="flex items-center justify-between mb-5">
-                      <span class="w-10 h-10 rounded-xl bg-[#0a0a0c] border border-white/10 flex items-center justify-center font-serif text-[#c5a059] font-bold text-base">
+                      <span class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center font-serif text-gold font-bold text-base">
                         ${pillar.step}
                       </span>
-                      <span class="text-xs uppercase tracking-widest text-[#a39b8e] group-hover:text-[#c5a059] transition-colors">Pillar 0${pillar.step}</span>
+                      <span class="text-xs uppercase tracking-widest text-parchmentMuted group-hover:text-gold transition-colors">Pillar 0${pillar.step}</span>
                     </div>
-                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-[#e6dfd3] mb-3 leading-snug">
+                    <h3 class="font-serif text-xl sm:text-2xl font-semibold text-parchment mb-3 leading-snug">
                       ${pillar.question}
                     </h3>
-                    <p class="text-sm sm:text-base text-[#a39b8e] leading-relaxed">
+                    <p class="text-sm sm:text-base text-parchmentMuted leading-relaxed">
                       ${pillar.answer}
                     </p>
                   </div>
-                  <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-[#c5a059]">
+                  <div class="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-xs text-gold">
                     <span>Group-2 MNL-C5</span>
-                    <span>Verified Directive</span>
                   </div>
                 </article>
               `).join('')}
             </div>
 
-            <div class="mt-16 text-center bg-[#121216] border border-white/10 rounded-2xl p-8 sm:p-12">
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-[#e6dfd3] mb-4">Ready to Experience the Gallery?</h3>
-              <p class="text-[#a39b8e] max-w-xl mx-auto mb-8 text-sm sm:text-base">
+            <div class="mt-16 text-center bg-charcoal border border-white/10 rounded-2xl p-8 sm:p-12">
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-parchment mb-4">View the Gallery</h3>
+              <p class="text-parchmentMuted max-w-xl mx-auto mb-8 text-sm sm:text-base">
                 Browse all 9 historical and satirical exhibition plates or jump straight into our interactive political quiz.
               </p>
               <div class="flex flex-wrap items-center justify-center gap-4">
-                <button onclick="navigateTo('index')" class="px-6 py-3 rounded-xl bg-[#c5a059] text-[#0a0a0c] font-medium text-sm hover:bg-[#e6dfd3] transition-all">
+                <button onclick="navigateTo('index')" class="px-6 py-3 rounded-xl bg-gold text-obsidian font-medium text-sm hover:bg-parchment transition-all">
                   View Gallery Index (9 Artworks)
                 </button>
-                <button onclick="navigateTo('game')" class="px-6 py-3 rounded-xl bg-[#8a1c1c] text-[#e6dfd3] font-medium text-sm hover:bg-[#b92b27] transition-all">
+                <button onclick="navigateTo('game')" class="px-6 py-3 rounded-xl bg-crimson text-parchment font-medium text-sm hover:bg-crimsonBright transition-all">
                   Play Satirical Quiz
                 </button>
               </div>
@@ -604,43 +620,41 @@
         <div class="view-transition max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div class="border-b border-white/10 pb-8 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <p class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold mb-2">Exhibition Catalogue</p>
-              <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-[#e6dfd3]">Gallery Index (9 Artworks)</h1>
+              <p class="text-xs uppercase tracking-[0.25em] text-crimsonBright font-semibold mb-2">Exhibition Catalogue</p>
+              <h1 class="font-serif text-3xl sm:text-5xl font-semibold text-parchment">Gallery Index (9 Artworks)</h1>
             </div>
-            <p class="text-sm text-[#a39b8e] max-w-md">
-              Select any plate below to enter its dedicated museum viewing room, examine high-resolution visual plates, and read critical relevance notes.
-            </p>
+            <p class="text-sm text-parchmentMuted max-w-md">
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             ${ARTWORKS.map(art => `
               <article onclick="navigateTo('artwork', '${art.id}')" 
-                class="bg-[#121216] border border-white/10 hover:border-[#c5a059]/50 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 group flex flex-col justify-between shadow-xl">
+                class="bg-charcoal border border-white/10 hover:border-gold/50 rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 group flex flex-col justify-between shadow-xl">
                 <div>
-                  <div class="relative h-64 overflow-hidden bg-[#0a0a0c] flex items-center justify-center p-2">
-                    <img src="${art.imageUrl}" alt="${art.title}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="handleArtworkImageError(this, '${art.title.replace(/'/g, "\\'")}', '${art.artist.replace(/'/g, "\\'")}', '${art.paletteAccent}')" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700" />
-                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0a0a0c]/90 backdrop-blur-md border border-white/10 font-serif text-[#c5a059] text-xs font-bold">
+                  <div class="relative h-64 overflow-hidden bg-obsidian flex items-center justify-center p-2">
+                    <img src="${art.imageUrl}" alt="${art.title}" onerror="handleArtworkImageError(this, '${art.title.replace(/'/g, "\\'")}', '${art.artist.replace(/'/g, "\\'")}', '${art.paletteAccent}')" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700" />
+                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-obsidian/90 backdrop-blur-md border border-white/10 font-serif text-gold text-xs font-bold">
                       Plate ${art.number}
                     </span>
                   </div>
                   
                   <div class="p-6">
-                    <p class="text-xs uppercase tracking-widest text-[#a39b8e] mb-1">${art.artist}</p>
-                    <h3 class="font-serif text-xl font-semibold text-[#e6dfd3] group-hover:text-[#c5a059] transition-colors mb-3">
+                    <p class="text-xs uppercase tracking-widest text-parchmentMuted mb-1">${art.artist}</p>
+                    <h3 class="font-serif text-xl font-semibold text-parchment group-hover:text-gold transition-colors mb-3">
                       ${art.title}
                     </h3>
-                    <p class="text-xs font-mono text-[#c5a059]/90 bg-[#c5a059]/10 px-2.5 py-1 rounded-md inline-block mb-3">
+                    <p class="text-xs font-mono text-gold/80 bg-gold/10 px-2.5 py-1 rounded-md inline-block mb-3">
                       ${art.medium}
                     </p>
-                    <p class="text-sm text-[#a39b8e] line-clamp-2 leading-relaxed">
+                    <p class="text-sm text-parchmentMuted line-clamp-2 leading-relaxed">
                       ${art.description}
                     </p>
                   </div>
                 </div>
 
                 <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-white/5 text-xs">
-                  <span class="text-[#a39b8e] group-hover:text-[#e6dfd3] transition-colors">Inspect Museum Plate →</span>
-                  <span class="text-[#c5a059] font-serif">${art.symbolGlyph}</span>
+                  <span class="text-parchmentMuted group-hover:text-parchment transition-colors">Inspect Museum Plate →</span>
+                  <span class="text-gold font-serif">${art.symbolGlyph}</span>
                 </div>
               </article>
             `).join('')}
@@ -661,59 +675,59 @@
       root.innerHTML = `
         <div class="view-transition max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10 text-xs sm:text-sm">
-            <button onclick="navigateTo('index')" class="text-[#a39b8e] hover:text-[#e6dfd3] transition-colors flex items-center gap-2">
+            <button onclick="navigateTo('index')" class="text-parchmentMuted hover:text-parchment transition-colors flex items-center gap-2">
               ← Back to Gallery Index
             </button>
             <div class="flex items-center gap-3">
-              <span class="text-[#c5a059] font-serif font-bold">Plate ${art.number} of 09</span>
+              <span class="text-gold font-serif font-bold">Plate ${art.number} of 09</span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             <div class="lg:col-span-7 space-y-4">
-              <div class="relative rounded-2xl overflow-hidden museum-frame bg-[#0a0a0c] border border-[#c5a059]/30">
-                <div class="w-full min-h-[320px] sm:min-h-[420px] flex items-center justify-center p-4 sm:p-6 bg-[#0a0a0c]">
-                  <img src="${art.imageUrl}" alt="${art.title}" decoding="async" referrerpolicy="no-referrer" onerror="handleArtworkImageError(this, '${art.title.replace(/'/g, "\\'")}', '${art.artist.replace(/'/g, "\\'")}', '${art.paletteAccent}')" class="w-full max-h-[600px] object-contain rounded-lg" />
+              <div class="relative rounded-2xl overflow-hidden museum-frame bg-obsidian border border-gold/30">
+                <div class="w-full min-h-[320px] sm:min-h-[420px] flex items-center justify-center p-4 sm:p-6 bg-obsidian">
+                  <img src="${art.imageUrl}" alt="${art.title}" onerror="handleArtworkImageError(this, '${art.title.replace(/'/g, "\\'")}', '${art.artist.replace(/'/g, "\\'")}', '${art.paletteAccent}')" class="w-full max-h-[600px] object-contain rounded-lg" />
                 </div>
-                <div class="p-4 bg-[#121216] border-t border-white/10 flex items-center justify-between text-xs text-[#a39b8e]">
+                <div class="p-4 bg-charcoal border-t border-white/10 flex items-center justify-between text-xs text-parchmentMuted">
                   <span>${art.archiveSource}</span>
-                  <a href="${art.link}" target="_blank" rel="noopener noreferrer" class="text-[#c5a059] hover:underline flex items-center gap-1">
+                  <a href="${art.link}" target="_blank" rel="noopener noreferrer" class="text-gold hover:underline flex items-center gap-1">
                     <span>View Original Source</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                   </a>
                 </div>
               </div>
-              <p class="text-xs text-center text-[#a39b8e] italic">${art.plateCaption}</p>
+              <p class="text-xs text-center text-parchmentMuted italic">${art.plateCaption}</p>
             </div>
 
             <div class="lg:col-span-5 space-y-6">
               <div>
-                <span class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold block mb-2">${art.artist}</span>
-                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-[#e6dfd3] mb-3">${art.title}</h1>
-                <p class="text-xs font-mono text-[#c5a059] bg-[#c5a059]/10 px-3 py-1.5 rounded-lg inline-block">${art.medium}</p>
+                <span class="text-xs uppercase tracking-[0.25em] text-crimsonBright font-semibold block mb-2">${art.artist}</span>
+                <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-parchment mb-3">${art.title}</h1>
+                <p class="text-xs font-mono text-gold bg-gold/10 px-3 py-1.5 rounded-lg inline-block">${art.medium}</p>
               </div>
 
               <div class="space-y-4 pt-4 border-t border-white/10">
                 <div>
-                  <h3 class="text-xs uppercase tracking-widest text-[#a39b8e] font-semibold mb-2">Description</h3>
-                  <p class="text-sm sm:text-base text-[#e6dfd3] leading-relaxed bg-[#121216] p-4 rounded-xl border border-white/5">
+                  <h3 class="text-xs uppercase tracking-widest text-parchmentMuted font-semibold mb-2">Description</h3>
+                  <p class="text-sm sm:text-base text-parchment leading-relaxed bg-charcoal p-4 rounded-xl border border-white/5">
                     ${art.description}
                   </p>
                 </div>
 
                 <div>
-                  <h3 class="text-xs uppercase tracking-widest text-[#c5a059] font-semibold mb-2">Relevance to Theme &amp; Concept</h3>
-                  <p class="text-sm sm:text-base text-[#e6dfd3] leading-relaxed bg-[#121216] p-4 rounded-xl border border-[#c5a059]/20">
+                  <h3 class="text-xs uppercase tracking-widest text-gold font-semibold mb-2">Relevance to Theme &amp; Concept</h3>
+                  <p class="text-sm sm:text-base text-parchment leading-relaxed bg-charcoal p-4 rounded-xl border border-gold/20">
                     ${art.relevance}
                   </p>
                 </div>
               </div>
 
               <div class="pt-6 border-t border-white/10 flex items-center justify-between gap-4">
-                <button onclick="navigateTo('artwork', '${prevArt.id}')" class="flex-1 px-4 py-3 rounded-xl bg-[#121216] hover:bg-white/5 border border-white/10 text-xs font-medium text-[#e6dfd3] text-left transition-all truncate">
+                <button onclick="navigateTo('artwork', '${prevArt.id}')" class="flex-1 px-4 py-3 rounded-xl bg-charcoal hover:bg-white/5 border border-white/10 text-xs font-medium text-parchment text-left transition-all truncate">
                   ← Previous (${prevArt.number})
                 </button>
-                <button onclick="navigateTo('artwork', '${nextArt.id}')" class="flex-1 px-4 py-3 rounded-xl bg-[#121216] hover:bg-white/5 border border-white/10 text-xs font-medium text-[#e6dfd3] text-right transition-all truncate">
+                <button onclick="navigateTo('artwork', '${nextArt.id}')" class="flex-1 px-4 py-3 rounded-xl bg-charcoal hover:bg-white/5 border border-white/10 text-xs font-medium text-parchment text-right transition-all truncate">
                   Next (${nextArt.number}) →
                 </button>
               </div>
@@ -730,19 +744,19 @@
       if (gameState.completed) {
         root.innerHTML = `
           <div class="view-transition max-w-3xl mx-auto px-4 py-16 sm:py-24 text-center">
-            <div class="w-20 h-20 mx-auto rounded-3xl bg-[#c5a059]/10 border border-[#c5a059]/40 flex items-center justify-center text-4xl mb-6 text-[#c5a059] font-serif">
+            <div class="w-20 h-20 mx-auto rounded-3xl bg-gold/10 border border-gold/40 flex items-center justify-center text-4xl mb-6 text-gold font-serif">
               🏆
             </div>
-            <p class="text-xs uppercase tracking-[0.25em] text-[#b92b27] font-semibold mb-2">Game Show Completed</p>
-            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-[#e6dfd3] mb-4">You Pulled the Strings!</h1>
-            <p class="text-lg text-[#a39b8e] mb-8">
-              Final Score: <strong class="text-[#c5a059]">${gameState.score} / ${GAME_RIDDLES.length}</strong> correct deductions. You have successfully navigated the satire and historical trauma of the exhibition.
+            <p class="text-xs uppercase tracking-[0.25em] text-crimsonBright font-semibold mb-2">Game Show Completed</p>
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-parchment mb-4">You Pulled the Strings!</h1>
+            <p class="text-lg text-parchmentMuted mb-8">
+              Final Score: <strong class="text-gold">${gameState.score} / ${GAME_RIDDLES.length}</strong> correct deductions. You have successfully navigated the satire and historical trauma of the exhibition.
             </p>
             <div class="flex flex-wrap items-center justify-center gap-4">
-              <button onclick="resetGame()" class="px-7 py-3.5 rounded-xl bg-[#c5a059] text-[#0a0a0c] font-medium text-sm hover:bg-[#e6dfd3] transition-all">
+              <button onclick="resetGame()" class="px-7 py-3.5 rounded-xl bg-gold text-obsidian font-medium text-sm hover:bg-parchment transition-all">
                 Play Again
               </button>
-              <button onclick="navigateTo('index')" class="px-7 py-3.5 rounded-xl bg-[#121216] border border-white/10 text-[#e6dfd3] font-medium text-sm hover:bg-white/5 transition-all">
+              <button onclick="navigateTo('index')" class="px-7 py-3.5 rounded-xl bg-charcoal border border-white/10 text-parchment font-medium text-sm hover:bg-white/5 transition-all">
                 Return to Gallery Index
               </button>
             </div>
@@ -754,38 +768,38 @@
       root.innerHTML = `
         <div class="view-transition max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
           <div class="flex items-center justify-between mb-8 pb-4 border-b border-white/10 text-xs">
-            <button onclick="navigateTo('overview')" class="text-[#a39b8e] hover:text-[#e6dfd3] transition-colors">← Exit Game Show</button>
+            <button onclick="navigateTo('overview')" class="text-parchmentMuted hover:text-parchment transition-colors">← Exit Game Show</button>
             <div class="flex items-center gap-4">
-              <span class="text-[#c5a059] font-serif font-bold">${current.round}</span>
-              <span class="text-[#a39b8e]">Score: ${gameState.score}</span>
+              <span class="text-gold font-serif font-bold">${current.round}</span>
+              <span class="text-parchmentMuted">Score: ${gameState.score}</span>
             </div>
           </div>
 
-          <div class="bg-[#121216] border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl mb-8">
-            <div class="inline-block px-3 py-1 rounded-full bg-[#8a1c1c]/20 border border-[#8a1c1c]/40 text-[#b92b27] text-xs font-mono mb-4">
-              Political Satire Riddle #${gameState.currentRound + 1} of ${GAME_RIDDLES.length}
+          <div class="bg-charcoal border border-white/10 rounded-2xl p-6 sm:p-10 shadow-2xl mb-8">
+            <div class="inline-block px-3 py-1 rounded-full bg-crimson/20 border border-crimson/40 text-crimsonBright text-xs font-mono mb-4">
+              Political Questions on the Art #${gameState.currentRound + 1} of ${GAME_RIDDLES.length}
             </div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-[#e6dfd3] leading-relaxed mb-8">
+            <h2 class="font-serif text-2xl sm:text-3xl font-medium text-parchment leading-relaxed mb-8">
               ${current.riddle}
             </h2>
 
             <div class="space-y-3.5">
               ${current.options.map((opt, idx) => {
-                let btnStyles = "bg-[#0a0a0c] border-white/10 hover:border-[#c5a059]/40 text-[#e6dfd3]";
+                let btnStyles = "bg-obsidian border-white/10 hover:border-gold/40 text-parchment";
                 if (gameState.isAnswered) {
                   if (opt.correct) {
                     btnStyles = "bg-emerald-950/40 border-emerald-500/60 text-emerald-200 font-semibold";
                   } else if (gameState.selectedOptionIndex === idx && !opt.correct) {
                     btnStyles = "bg-rose-950/40 border-rose-500/60 text-rose-200";
                   } else {
-                    btnStyles = "bg-[#0a0a0c]/50 border-white/5 text-[#a39b8e] opacity-60";
+                    btnStyles = "bg-obsidian/50 border-white/5 text-parchmentMuted opacity-60";
                   }
                 }
                 return `
                   <button onclick="handleOptionSelect(${idx})" ${gameState.isAnswered ? 'disabled' : ''}
                     class="w-full text-left p-4 rounded-xl border ${btnStyles} transition-all flex items-center justify-between group">
                     <span class="text-sm sm:text-base font-medium">${opt.label}</span>
-                    <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs font-mono group-hover:border-[#c5a059]">
+                    <span class="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center text-xs font-mono group-hover:border-gold">
                       ${String.fromCharCode(65 + idx)}
                     </span>
                   </button>
@@ -794,9 +808,9 @@
             </div>
 
             ${gameState.isAnswered ? `
-              <div class="mt-8 p-5 rounded-xl bg-[#0a0a0c] border border-[#c5a059]/30 view-transition">
-                <p class="text-sm text-[#e6dfd3] leading-relaxed mb-6">${current.commentary}</p>
-                <button onclick="nextGameRound()" class="px-6 py-3 rounded-xl bg-[#c5a059] text-[#0a0a0c] font-medium text-sm hover:bg-[#e6dfd3] transition-all">
+              <div class="mt-8 p-5 rounded-xl bg-obsidian border border-gold/30 view-transition">
+                <p class="text-sm text-parchment leading-relaxed mb-6">${current.commentary}</p>
+                <button onclick="nextGameRound()" class="px-6 py-3 rounded-xl bg-gold text-obsidian font-medium text-sm hover:bg-parchment transition-all">
                   ${gameState.currentRound < GAME_RIDDLES.length - 1 ? 'Proceed to Next Round →' : 'View Final Score'}
                 </button>
               </div>
