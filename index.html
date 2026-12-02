@@ -399,47 +399,8 @@
     };
 
     function handleArtworkImageError(imgEl, title, artist, accentColor) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 800;
-      canvas.height = 600;
-      const ctx = canvas.getContext('2d');
-      
-      ctx.fillStyle = '#121216';
-      ctx.fillRect(0, 0, 800, 600);
-      
-      ctx.strokeStyle = accentColor || '#c5a059';
-      ctx.lineWidth = 12;
-      ctx.strokeRect(24, 24, 752, 552);
-      
-      ctx.fillStyle = '#e6dfd3';
-      ctx.font = 'bold 36px "Times New Roman"';
-      ctx.textAlign = 'center';
-      
-      const words = title.split(' ');
-      let line = '';
-      let y = 240;
-      for(let n = 0; n < words.length; n++) {
-        let testLine = line + words[n] + ' ';
-        let metrics = ctx.measureText(testLine);
-        if (metrics.width > 650 && n > 0) {
-          ctx.fillText(line, 400, y);
-          line = words[n] + ' ';
-          y += 45;
-        } else {
-          line = testLine;
-        }
-      }
-      ctx.fillText(line, 400, y);
-      
-      ctx.fillStyle = '#a39b8e';
-      ctx.font = 'italic 22px "Times New Roman"';
-      ctx.fillText(artist, 400, y + 60);
-      
-      ctx.fillStyle = '#c5a059';
-      ctx.font = '16px "Times New Roman"';
-      ctx.fillText('— Archival Museum Plate —', 400, y + 110);
-      
-      imgEl.src = canvas.toDataURL('image/jpeg', 0.9);
+      const svgThumb = `data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="%23121216"/><rect x="30" y="30" width="740" height="540" fill="none" stroke="${encodeURIComponent(accentColor || '#c5a059')}" stroke-width="8"/><text x="400" y="270" fill="%23e6dfd3" font-size="32" font-family="Times New Roman, serif" font-weight="bold" text-anchor="middle">${encodeURIComponent(title)}</text><text x="400" y="330" fill="%23a39b8e" font-size="20" font-family="Times New Roman, serif" font-style="italic" text-anchor="middle">${encodeURIComponent(artist)}</text><text x="400" y="390" fill="%23c5a059" font-size="16" font-family="Times New Roman, serif" text-anchor="middle">— Archival Museum Plate —</text></svg>`;
+      imgEl.src = svgThumb;
       imgEl.onerror = null;
     }
 
